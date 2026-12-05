@@ -7,7 +7,7 @@ import session from "cookie-session";
 import { config } from "../config/app.config";
 import { connect } from "http2";
 import connectDatabase from "../config/database.config";
-
+import { errorhandler } from "../middlewares/globalErrorHandlingMiddleware";
 const app = express();
 const BASE_PATH = config.BASE_PATH;
 
@@ -41,7 +41,7 @@ app.get("/", (req: Request, res: Response) => {
     message: "Hello",
   });
 });
-
+app.use(errorhandler);
 // Start server
 app.listen(Number(config.PORT), async () => {
   try {
