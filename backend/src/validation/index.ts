@@ -5,6 +5,8 @@ import cors from "cors";
 import session from "cookie-session";
 
 import { config } from "../config/app.config";
+import { connect } from "http2";
+import connectDatabase from "../config/database.config";
 
 const app = express();
 const BASE_PATH = config.BASE_PATH;
@@ -41,8 +43,12 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 // Start server
-app.listen(Number(config.PORT), () => {
-  console.log(
-    `Server is listening on port ${config.PORT} in ${config.NODE_ENV}`
-  );
+app.listen(Number(config.PORT), async () => {
+  try {
+    await connectDatabase();
+    console.log(`Server is listening on port ${config.PORT} in ${config.NODE_ENV}`);
+  } catch (error) {
+    console.error("Failed to connect to database:", error);
+    process.exit(1);
+  }
 });
