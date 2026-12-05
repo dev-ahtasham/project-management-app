@@ -1,4 +1,5 @@
-const httpConfig = () => ({
+const httpConfig = () => (
+{
   // Success responses
   OK: 200,
   CREATED: 201,
@@ -7,7 +8,7 @@ const httpConfig = () => ({
   // Client error responses
   BAD_REQUEST: 400,
   UNAUTHORIZED: 401,
-  FORBIDDEN: 403,
+  FORBIDDEN:403,
   NOT_FOUND: 404,
   METHOD_NOT_ALLOWED: 405,
   CONFLICT: 409,

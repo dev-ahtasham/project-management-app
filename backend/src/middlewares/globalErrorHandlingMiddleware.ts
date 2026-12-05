@@ -23,7 +23,7 @@ return res.status(HTTPSTATUS.BAD_REQUEST).json({
   });
 }
 
-export const errorhaandler : ErrorRequestHandler = (
+export const errorhandler : ErrorRequestHandler = (
     error,req,res,next
 ): any => {
     //Logging error
@@ -38,7 +38,8 @@ export const errorhaandler : ErrorRequestHandler = (
     return formatZodError(res, error);
   }
 
-  if (error instanceof AppError) {
+  if (error instanceof AppError) 
+    {
     return res.status(error.statusCode).json({
       message: error.message,
       errorCode: error.errorCode,
