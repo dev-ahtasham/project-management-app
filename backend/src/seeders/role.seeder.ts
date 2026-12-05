@@ -15,7 +15,7 @@ const seedRoles = async () => {
 
     console.log("Clearing existing roles...");
     await RoleModel.deleteMany({}, { session });
-
+//must learn before interview
     for (const roleName in RolePermissions) {
       const role = roleName as keyof typeof RolePermissions;
       const permissions = RolePermissions[role];
@@ -51,3 +51,15 @@ const seedRoles = async () => {
 seedRoles().catch((error) =>
   console.error("Error running seed script:", error)
 );
+
+
+
+
+// 3. Important improvements to understand
+// Your current code demonstrates the basic seeding process, but there are some production-level issues.
+// Issue	Why it matters
+// Delete and recreate roles	Can break Member documents referencing existing role IDs
+// Redundant existence check	Deletion means the roles normally won't exist when checked
+// No transaction rollback	A failure should trigger abortTransaction()
+// Session cleanup	Use finally so the session ends even if an operation fails
+// MongoDB deployment	Transactions require a replica set or sharded cluster; they do not work on a standalone MongoDB server
