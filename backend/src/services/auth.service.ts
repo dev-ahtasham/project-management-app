@@ -168,3 +168,41 @@ export const registerUserService = async (body: {
   }
   //Unlike Google registration, this returns IDs rather than the full User document.
 };
+
+
+
+//This function verifies credentials during email/password login.
+export const verifyUserService = async ({
+  email,
+  password,
+  provider = ProviderEnum.EMAIL,
+}: {
+  email: string;
+  password: string;
+  provider?: string;
+}) => {
+  const account = await AccountModel.findOne({
+    provider, 
+    providerId: email });
+  if (!account) 
+  {
+    throw new NotFoundException("Invalid email or password");
+  }
+
+  const user = await UserModel.findById(account.userId);
+
+  if (!user) 
+ {
+    throw new NotFoundException("User not found for the given account");
+  }
+
+  const isMatch = await user.comparePassword(password);
+  if (!isMatch) 
+ {
+    throw new UnauthorizedException("Invalid email or password");
+  }
+
+  return user.omitPassword();
+//   This returns the user without the password field.
+//   That is important because password hashes should never be sent to the frontend.
+};
