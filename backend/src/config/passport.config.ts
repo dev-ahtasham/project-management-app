@@ -1,4 +1,7 @@
-//configures Passport strategies for Google OAuth and local email/password authentication.
+// Purpose: Passport handles authentication strategies. It delegates actual account creation and credential verification to auth.service.ts.
+// You have configured two strategies:
+// 1. Google OAuth 2.0.
+// 2. Local email/password authentication.
 
 import passport from "passport";
 import { Request } from "express";
@@ -22,6 +25,7 @@ passport.use(
       scope: ["profile", "email"],
       passReqToCallback: true,
     },
+    //This callback executes after Google authenticates the user and returns their profile information
     async (req: Request, accessToken, refreshToken, profile, done) => {
       try {
         const { email, sub: googleId, picture } = profile._json;
@@ -30,7 +34,7 @@ passport.use(
         if (!googleId) {
           throw new NotFoundException("Google ID (sub) is missing");
         }
-
+//Passport handles Google authentication, while your service handles database operations.
         const { user } = await loginOrCreateAccountService({
           provider: ProviderEnum.GOOGLE,
           displayName: profile.displayName,
@@ -66,3 +70,7 @@ passport.use(
 
 passport.serializeUser((user: any, done) => done(null, user));
 passport.deserializeUser((user: any, done) => done(null, user));
+// //These are related to Passport session management.
+// - serializeUser() determines what gets stored in the session.
+// - deserializeUser() retrieves the user from the session.
+// Important design concern: Your implementation stores the entire user object in the session and simply returns it during deserialization. This is not a good long-term production approach.
