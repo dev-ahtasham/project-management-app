@@ -7,9 +7,9 @@ try
     await mongoose.connect(config.MONGO_URI);
     console.log("Connected to Mongo Dtabase");
 }
-catch(error){
-    console.log("Error connecting to Mongo database");
-    process.exit(1);
+catch (error) {
+  console.error("MongoDB connection failed:");
+  process.exit(1);
 }
 };
 
